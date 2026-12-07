@@ -1,0 +1,10 @@
+# Bitácora de Errores — Alerta 360
+
+Registro de errores técnicos encontrados durante el desarrollo, su causa raíz y la solución aplicada (evidencia exigida por la guía).
+
+| Fecha | Sprint | Error observado | Causa raíz | Solución aplicada |
+| :--- | :---: | :--- | :--- | :--- |
+| 2026-12-07 | Sprint 1 | Bloqueo al intentar ejecutar scripts de Node/npm/Expo en PowerShell (`running scripts is disabled on this system`). | La política de ejecución de PowerShell en Windows estaba en `Undefined` (equivalente a `Restricted` por defecto). | Se habilitó la ejecución de scripts locales para el usuario actual con `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` y se verificó con `Get-ExecutionPolicy -List`. |
+| 2026-12-07 | Sprint 1 | `Cannot find module '@expo/vector-icons/Ionicons'` al ejecutar `npx tsc --noEmit`. | La plantilla base de Expo SDK 58 no incluía `@expo/vector-icons` en `package.json`. | Se instaló el paquete compatible mediante `npx expo install @expo/vector-icons`. |
+| 2026-12-07 | Sprint 1 | `EINVAL: invalid argument, readlink '.../Alerta360/example/src'` al iniciar Metro Bundler. | Al ejecutar `npm run reset-project` dentro de una carpeta sincronizada con OneDrive, la carpeta movida `example/src` quedó marcada con atributos de reparse point interpretados como enlace simbólico por `@expo/metro-file-map`. | Se eliminó la carpeta de respaldo `example/` (ignorada en `.gitignore`) y se añadió `example` a `exclude` en `tsconfig.json` y `eslint.config.js`, permitiendo que Metro genere las rutas tipadas correctamente. |
+| 2026-12-07 | Sprint 1 | Error de TypeScript en `tabBarIcon` (`Type '____ColorValue_Internal' is not assignable...`) y regla `react/display-name` en ESLint. | React Native `0.88` tipa `color` en `tabBarIcon` como `ColorValue` (que puede incluir `null` interno), y una función anónima devuelta como componente activa `react/display-name`. | Se extrajo el componente nombrado `TabIcon` en `src/app/(tabs)/_layout.tsx` validando `typeof color === 'string'`. |

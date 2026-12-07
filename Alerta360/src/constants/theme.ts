@@ -1,0 +1,16 @@
+export const COLORES = {
+  azul: '#1E88E5',
+  azulFondo: '#E3F2FD',
+  naranja: '#F57C00',
+  naranjaFondo: '#FFF3E0',
+  rojo: '#C62828',
+  rojoFondo: '#FFEBEE',
+  verde: '#2E7D32',
+  verdeFondo: '#E8F5E9',
+  fondo: '#F5F7FA',
+  superficie: '#FFFFFF',
+  borde: '#DCE3EC',
+  textoPrincipal: '#1A202C',
+  textoSecundario: '#4A5568',
+  blanco: '#FFFFFF',
+} as const;

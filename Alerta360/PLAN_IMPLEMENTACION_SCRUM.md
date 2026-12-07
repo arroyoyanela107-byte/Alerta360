@@ -132,24 +132,24 @@ De acuerdo con la sección *9. Diseño de la Interfaz* de la propuesta, la UI us
 
 ---
 
-### Sprint 1 (Semanas 1–2): Investigación, Entorno, Arquitectura y Diseño UI Base
+### Sprint 1 (Semanas 1–2): Investigación, Entorno, Arquitectura y Diseño UI Base ✅ *(Completado)*
 
 **Objetivo del Sprint:** Completar la base teórica exigida por la guía, dejar el proyecto `Alerta360` configurado con todos los módulos compatibles con Expo SDK 58 y construir la estructura visual y de navegación por pestañas.
 
 - **Historias incluidas:** `HU-01`, `HU-02` (8 Story Points)
 - **Tareas técnicas:**
-  1. **Investigación guiada (4 h):** Crear `investigacion.md` respondiendo los 4 bloques (12 preguntas sobre multiplataforma, React Native vs. Flutter, Expo Go vs. Development Build, componentes/`useState`/`useEffect`, `StyleSheet`/Flexbox, permisos/`AsyncStorage`/`expo-camera`, APK vs. AAB, tiendas y `eas update`), citando `docs.expo.dev`, `reactnative.dev` y `es.react.dev`.
-  2. **Instalación de módulos compatibles con SDK 58:** Ejecutar en `Alerta360/`:
+  1. [x] **Investigación guiada (4 h):** Crear `investigacion.md` respondiendo los 4 bloques (12 preguntas sobre multiplataforma, React Native vs. Flutter, Expo Go vs. Development Build, componentes/`useState`/`useEffect`, `StyleSheet`/Flexbox, permisos/`AsyncStorage`/`expo-camera`, APK vs. AAB, tiendas y `eas update`), citando `docs.expo.dev`, `reactnative.dev` y `es.react.dev`.
+  2. [x] **Instalación de módulos compatibles con SDK 58:** Ejecutar en `Alerta360/`:
      ```bash
      npx expo install expo-camera expo-location expo-haptics react-native-maps @react-native-async-storage/async-storage
      ```
-  3. **Permisos en `app.json`:** Agregar en `plugins` las configuraciones de `expo-camera` y `expo-location` con textos descriptivos para Alerta 360.
-  4. **Arquitectura base y diseño UI:**
-     - Crear carpetas `src/data/`, `src/lib/` y `src/app/(tabs)/`.
+  3. [x] **Permisos en `app.json`:** Agregar en `plugins` las configuraciones de `expo-camera` y `expo-location` con textos descriptivos para Alerta 360.
+  4. [x] **Arquitectura base y diseño UI:**
+     - Crear carpetas `src/data/`, `src/lib/`, `src/constants/`, `src/components/` y `src/app/(tabs)/`.
      - Eliminar `src/app/index.tsx` inicial una vez creado `src/app/(tabs)/index.tsx`.
      - Configurar `src/app/_layout.tsx` (`<Stack screenOptions={{ headerShown: false }} />`) y `src/app/(tabs)/_layout.tsx` con 5 pestañas (`Alertas`, `Mapa`, `Prevenir`, `Reportar`, `Familia`) e íconos `Ionicons`.
-     - Definir constantes de diseño (colores azul, naranja, rojo, verde y tipografía legible para todo público).
-- **Entregable del Sprint (Incremento):** `investigacion.md` completo y app navegable con las 5 pestañas funcionando en Expo Go.
+     - Definir constantes de diseño en `src/constants/theme.ts` (colores azul, naranja, rojo, verde y tipografía legible para todo público) y componente reutilizable `src/components/TarjetaSeccion.tsx`.
+- **Entregable del Sprint (Incremento):** `investigacion.md` completo y app navegable con las 5 pestañas funcionando.
 
 ---
 
